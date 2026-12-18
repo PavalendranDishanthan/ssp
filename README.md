@@ -1,137 +1,204 @@
-# S Square Studio Portfolio
+# S Square Studio – Portfolio Website
 
-A portfolio website for **Sumanan**, a video editor and colorist. It presents selected work, services, client reviews, and contact options in one place. An admin dashboard, backed by Supabase, lets the studio add and remove projects and manage reviews without editing the page source.
+A modern and responsive portfolio website developed for **S Square Studio**, showcasing the creative work and services of Sumanan, a professional video editor and colorist.
 
-## Overview
+The website allows visitors to explore completed projects, learn about available services, read client reviews, and contact the studio. It also includes an admin dashboard that allows the studio to manage portfolio projects and client reviews without modifying the source code.
 
-The site is built to turn examples of creative work into client enquiries:
+## 🌐 Live Demo
 
-1. The hero introduces the studio and links visitors to the work.
-2. The About section explains Sumanan's experience and creative focus.
-3. Projects are grouped by category. Visitors can open a category, browse its projects, and open a project's video.
-4. Services and editing software show what the studio offers and how it works.
-5. Approved client reviews build trust. Submitted reviews stay pending until an administrator approves them.
-6. WhatsApp, email, and social links give visitors a direct way to get in touch.
+- **Live Website:** https://studiosqare.vercel.app
+- **GitHub Repository:** https://github.com/PavalendranDishanthan/ssp
 
-## UI overview
+## 📌 Project Overview
 
-The public site uses a black background, white text, gold accents, and large photography for a cinematic portfolio feel. Its sections guide visitors from the introduction to examples of work and then to contact:
+S Square Studio is designed to present creative video editing and color grading work through a professional online portfolio.
 
-- **Navigation:** Desktop links, with a menu button on smaller screens, link to About, Services, Portfolio, Reviews, and Contact.
-- **Hero:** Full-width visual introduction with actions to view work and start a project, plus social links. A showreel URL has not been provided, so the hero currently links to the Portfolio section instead.
-- **About:** Short biography and experience, project, and client statistics.
-- **Portfolio:** Category cards lead to a category-specific carousel. Selecting a project opens its video URL.
-- **Software and Services:** Shows the creative tools used and example service categories.
-- **Reviews:** Displays client feedback and opens a modal form for submitting a review.
-- **Contact footer:** Presents WhatsApp, email, and location details.
+The website includes the following sections:
 
-The content adapts to smaller screens. A floating WhatsApp contact button is also available on mobile.
+- **Home:** Introduces the studio with a cinematic hero section and navigation to the portfolio.
+- **About:** Provides information about the editor, experience, and creative background.
+- **Portfolio:** Displays creative projects organised into different categories.
+- **Services:** Highlights the editing and creative services offered by the studio.
+- **Software:** Showcases the professional tools used in the editing workflow.
+- **Client Reviews:** Displays approved customer feedback and allows visitors to submit reviews.
+- **Contact:** Provides direct contact options through WhatsApp, email, and social media.
 
-The `/login` page signs administrators in with Supabase Auth. The `/admin` dashboard provides project upload and deletion controls, and lets administrators approve, hide, or delete reviews.
+## ✨ Key Features
 
-## Features
+### Public Website
 
-**Public site**
+- Fully responsive design for desktop and mobile devices.
+- Modern dark-themed interface with gold accents.
+- Portfolio gallery organised by project categories.
+- Project thumbnails with video links.
+- Client review submission system.
+- Review approval system to maintain content quality.
+- WhatsApp, email, and social media integration.
+- Mobile-friendly navigation and floating WhatsApp contact button.
 
-- Responsive, dark-themed layout for desktop and mobile
-- Project gallery organised by category, with thumbnails and video links
-- Client review submission and display
-- New reviews remain pending until approved in the admin dashboard
-- Contact and social links, including WhatsApp
-- Review submission displays a clear pending-approval message or an error if it fails
+### Admin Dashboard
 
-**Admin dashboard**
+- Secure administrator login using Supabase Authentication.
+- Upload new portfolio projects.
+- Add project titles, categories, thumbnails, and video links.
+- Support for video URLs and video file uploads.
+- Delete existing portfolio projects.
+- Approve, hide, and delete submitted client reviews.
+- Manage portfolio content without editing the source code.
 
-- Sign in with Supabase Auth at `/login`
-- Upload projects with a title, category, thumbnail, and either a video URL or a video file
-- Delete projects
-- Approve, hide, or delete client reviews
+## 🛠️ Technologies Used
 
-## Tech stack
+| Technology       | Purpose                       |
+| ---------------- | ----------------------------- |
+| Next.js          | Frontend framework            |
+| React            | User interface development    |
+| TypeScript       | Type-safe development         |
+| Tailwind CSS     | Styling and responsive design |
+| CSS Modules      | Component-level styling       |
+| Supabase         | Database and backend services |
+| PostgreSQL       | Database management           |
+| Supabase Auth    | Administrator authentication  |
+| Supabase Storage | Media and thumbnail storage   |
+| Lucide React     | Icons                         |
+| React Icons      | Additional icons              |
+| Framer Motion    | UI animations                 |
+| React Player     | Video playback component      |
 
-- [Next.js](https://nextjs.org/) App Router with React and TypeScript
-- [Tailwind CSS](https://tailwindcss.com/) and CSS Modules
-- [Supabase](https://supabase.com/) for PostgreSQL data, authentication, and media storage
-- [lucide-react](https://lucide.dev/) and [react-icons](https://react-icons.github.io/react-icons/) for icons
-- Framer Motion and ReactPlayer are used by the reusable `VideoModal` component. The public portfolio currently opens each project's video URL on click instead of embedding this modal.
+## 📂 Project Structure
 
-## Getting started
+```text
+ssp/
+│
+├── app/
+│   ├── page.tsx
+│   ├── page.module.css
+│   ├── layout.tsx
+│   ├── login/
+│   └── admin/
+│
+├── components/
+│   └── Reusable UI components
+│
+├── public/
+│   └── Images and static assets
+│
+├── utils/
+│   └── supabase/
+│       └── client.ts
+│
+├── supabase-setup.sql
+├── supabase-review-moderation.sql
+├── package.json
+└── README.md
+```
 
-### Requirements
+## ⚙️ Getting Started
 
-- [Node.js](https://nodejs.org/) and npm
-- A Supabase project for database-backed projects, reviews, uploads, and admin sign-in
+Follow these steps to run the project locally.
 
-### Install and run
+### Prerequisites
 
-From the project directory:
+Make sure you have installed:
 
-```powershell
+- [Node.js](https://nodejs.org/)
+- npm
+- A Supabase account
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/PavalendranDishanthan/ssp.git
+```
+
+### 2. Navigate to the Project Directory
+
+```bash
+cd ssp
+```
+
+### 3. Install Dependencies
+
+```bash
 npm install
+```
+
+### 4. Configure Environment Variables
+
+Create a `.env.local` file in the root directory and add your Supabase credentials:
+
+```env
+NEXT_PUBLIC_SUPABASE_URL=your_supabase_project_url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+```
+
+### 5. Configure Supabase
+
+1. Create a new project in [Supabase](https://supabase.com/).
+2. Open the SQL Editor.
+3. Run the `supabase-setup.sql` script to create the required database tables, storage bucket, and access policies.
+4. If using an existing database, run `supabase-review-moderation.sql` to configure review moderation.
+5. Disable public sign-ups in Supabase Authentication settings.
+6. Create the administrator account manually through Supabase Authentication.
+
+### 6. Run the Development Server
+
+```bash
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
-
-The site can render without Supabase credentials, but database-backed content, reviews, uploads, and admin sign-in require a configured Supabase project.
-
-## Supabase setup
-
-1. Create a project at [supabase.com](https://supabase.com/).
-2. Create a `.env.local` file in the project root:
-
-   ```env
-   NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
-   NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
-   ```
-
-3. For a new Supabase database, open the **SQL Editor** and run [`supabase-setup.sql`](./supabase-setup.sql) once. It creates:
-   - The `projects` and `reviews` tables
-   - The `portfolio-thumbnails` storage bucket
-   - The access policies used by the app
-4. If the database already exists, run [`supabase-review-moderation.sql`](./supabase-review-moderation.sql) once to make new reviews pending and let authenticated administrators see pending reviews.
-5. In Supabase Authentication settings, disable public sign-ups. The app has no sign-up page, but this external setting is needed to prevent public accounts from obtaining authenticated access.
-6. Create the studio's administrator account manually in Supabase Authentication. Sign in at `/login`; the dashboard is at `/admin`.
-
-> Only the anon key belongs in the frontend. Never commit the service-role key or other secrets to the repository.
->
-> `.env.local` is ignored by `.gitignore` and must not be committed.
-
-## Project structure
+Open the following URL in your browser:
 
 ```text
-app/
-  page.tsx                 Public portfolio page
-  page.module.css          Portfolio styles
-  layout.tsx               Shared layout and metadata
-  login/                   Supabase admin sign-in
-  admin/                   Project and review management
-components/                Reusable UI components
-public/                    Images and other static assets
-utils/supabase/client.ts    Supabase client
-supabase-setup.sql         Database, storage, and access policies
-supabase-review-moderation.sql  Existing-database review moderation migration
+http://localhost:3000
 ```
 
-## Available scripts
+## 📜 Available Scripts
 
-| Command | Purpose |
-| --- | --- |
-| `npm run dev` | Start the local development server |
-| `npm run build` | Build the static site |
-| `npm run lint` | Run ESLint |
+| Command         | Description                       |
+| --------------- | --------------------------------- |
+| `npm run dev`   | Starts the development server     |
+| `npm run build` | Builds the production application |
+| `npm run lint`  | Runs ESLint to check code quality |
 
-## Deployment
+## 🚀 Deployment
 
-The Next.js configuration uses static export, so the generated site can be hosted on a static host. The included GitHub Actions workflow deploys to GitHub Pages and sets the repository base path for that deployment.
+The project is deployed using **Vercel**.
 
-Set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` as GitHub Actions secrets before building and deploying. Disable public sign-ups in the Supabase project settings; this cannot be changed by the website code.
+To deploy your own version:
 
-## Notes
+1. Push the project to a GitHub repository.
+2. Import the repository into [Vercel](https://vercel.com/).
+3. Configure the required environment variables:
+   - `NEXT_PUBLIC_SUPABASE_URL`
+   - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+4. Deploy the project.
 
-- Reviews submitted through the public form remain pending and are only shown after approval. An administrator must approve pending reviews in `/admin`.
-- Project videos open from their supplied URL when a visitor selects them. For large videos, hosting them on a service such as Vimeo, YouTube, or Cloudflare Stream is usually faster than uploading them to Supabase.
+**Note:** This project uses Next.js static export configuration. Ensure the Vercel build and output settings are compatible with the existing `next.config` configuration. The repository also includes a GitHub Actions workflow for GitHub Pages deployment.
 
-## Ownership
+## 🔐 Security Notes
 
-This project was built for S Square Studio. Branding, portfolio videos, and photography belong to their respective owners and may not be reused without permission.
+- Never expose Supabase service-role keys in frontend code.
+- Keep `.env.local` out of GitHub.
+- Public administrator registration should remain disabled.
+- Database access should be controlled through appropriate Supabase Row Level Security (RLS) policies.
+
+## 📝 Additional Notes
+
+- Client reviews are displayed publicly only after administrator approval.
+- Visitors can submit reviews through the review form.
+- Portfolio videos open using their supplied video URLs.
+- For better performance, large video files can be hosted on dedicated video platforms such as YouTube, Vimeo, or Cloudflare Stream.
+
+## 👨‍💻 Developer
+
+**Dishanthan Pavalendran**
+
+Computer Engineering Undergraduate  
+University of Sri Jayewardenepura
+
+- GitHub: https://github.com/PavalendranDishanthan
+
+---
+
+_Developed for S Square Studio._
+![alt text]({frontpage}.png)
