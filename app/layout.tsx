@@ -18,7 +18,7 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Inter:wght@100..900&family=Outfit:wght@100..900&display=swap" rel="stylesheet" />
       </head>
-      <body className={`min-h-screen text-white antialiased bg-[#0a0a0a] font-sans`}>
+      <body className="min-h-screen bg-black font-sans text-white antialiased">
         {children}
       </body>
     </html>

@@ -55,12 +55,8 @@ CREATE TABLE public.reviews (
   name TEXT NOT NULL,
   text TEXT NOT NULL,
   rating INTEGER DEFAULT 5,
-  is_approved BOOLEAN DEFAULT true
+  is_approved BOOLEAN DEFAULT false
 );
-
--- If you have an existing reviews table and want auto-approval by default, run:
--- ALTER TABLE public.reviews ALTER COLUMN is_approved SET DEFAULT true;
--- UPDATE public.reviews SET is_approved = true WHERE is_approved = false;
 
 -- Enable RLS on reviews
 ALTER TABLE public.reviews ENABLE ROW LEVEL SECURITY;
@@ -70,10 +66,17 @@ CREATE POLICY "Allow public read access on approved reviews"
   ON public.reviews FOR SELECT
   USING (is_approved = true);
 
--- Allow ANYONE (including anonymous) to insert a review, but it defaults to unapproved
-CREATE POLICY "Allow public insert access on reviews"
+-- Public submissions must remain pending until an administrator approves them.
+CREATE POLICY "Allow public insert pending reviews"
   ON public.reviews FOR INSERT
-  WITH CHECK (true);
+  TO anon, authenticated
+  WITH CHECK (is_approved = false);
+
+-- Authenticated administrators need to see pending reviews in the dashboard.
+CREATE POLICY "Allow authenticated read access on all reviews"
+  ON public.reviews FOR SELECT
+  TO authenticated
+  USING (true);
 
 -- Allow authenticated users (admin) to delete reviews
 CREATE POLICY "Allow authenticated delete access on reviews"

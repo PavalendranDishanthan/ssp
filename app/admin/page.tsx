@@ -27,6 +27,39 @@ const CATEGORIES = [
   'OUTHAR EDIT WORKS COLLECTION'
 ];
 
+async function optimizeThumbnail(file: File): Promise<File> {
+  const image = await createImageBitmap(file);
+
+  try {
+    const scale = Math.min(1, 1600 / Math.max(image.width, image.height));
+    const width = Math.max(1, Math.round(image.width * scale));
+    const height = Math.max(1, Math.round(image.height * scale));
+    const canvas = document.createElement('canvas');
+    canvas.width = width;
+    canvas.height = height;
+
+    const context = canvas.getContext('2d');
+    if (!context) throw new Error('Could not prepare the thumbnail for compression.');
+    context.drawImage(image, 0, 0, width, height);
+
+    const blob = await new Promise<Blob>((resolve, reject) => {
+      canvas.toBlob((result) => {
+        if (result) resolve(result);
+        else reject(new Error('Could not encode the thumbnail as WebP.'));
+      }, 'image/webp', 0.84);
+    });
+
+    if (blob.type !== 'image/webp') {
+      throw new Error('This browser could not create a WebP thumbnail. Please try a different image.');
+    }
+
+    const baseName = file.name.replace(/\.[^.]+$/, '');
+    return new File([blob], `${baseName}.webp`, { type: blob.type });
+  } finally {
+    image.close();
+  }
+}
+
 export default function AdminPage() {
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false);
   const [email, setEmail] = useState("");
@@ -144,14 +177,16 @@ export default function AdminPage() {
     setIsUploading(true);
 
     try {
+      const optimizedThumbnail = await optimizeThumbnail(thumbnailFile);
+
       // 1. Upload image to Supabase Storage
-      const fileExt = thumbnailFile.name.split('.').pop();
+      const fileExt = optimizedThumbnail.name.split('.').pop();
       const fileName = `${Date.now()}-${Math.random().toString(36).substring(2, 15)}.${fileExt}`;
       const filePath = `thumbnails/${fileName}`;
 
       const { error: uploadError } = await supabase.storage
         .from('portfolio-thumbnails')
-        .upload(filePath, thumbnailFile);
+        .upload(filePath, optimizedThumbnail);
 
       if (uploadError) throw uploadError;
 
@@ -274,7 +309,7 @@ export default function AdminPage() {
   // Auth Gate UI
   if (!isAuthenticated) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#09090b] p-4">
+      <div className="min-h-screen flex items-center justify-center bg-black p-4">
         <div className="glass-card w-full max-w-md p-8 space-y-6">
           <div className="text-center">
             <h1 className="text-2xl font-bold">Admin Dashboard</h1>
@@ -320,7 +355,7 @@ export default function AdminPage() {
 
   // Dashboard UI
   return (
-    <div className="min-h-screen bg-[#09090b] p-6 lg:p-12 relative">
+    <div className="min-h-screen bg-black p-6 lg:p-12 relative">
       {/* Uploading Overlay */}
       {isUploading && (
         <div className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-black/80 backdrop-blur-md">
@@ -440,11 +475,14 @@ export default function AdminPage() {
                     type="file"
                     ref={fileInputRef}
                     onChange={handleFileChange}
-                    accept="image/*"
+                    accept="image/jpeg,image/png,image/webp"
                     className="hidden"
                     required={!thumbnailFile}
                   />
                 </div>
+                <p className="mt-2 text-xs text-white/70">
+                  Thumbnails are resized to a maximum of 1600 pixels and converted to WebP before upload.
+                </p>
               </div>
 
               <button
