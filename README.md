@@ -201,4 +201,4 @@ University of Sri Jayewardenepura
 ---
 
 _Developed for S Square Studio._
-![alt text]({frontpage}.png)
+![alt text]({EF7D7D0D-9C5E-4D17-80E6-6E47208C7ECB}.png)
